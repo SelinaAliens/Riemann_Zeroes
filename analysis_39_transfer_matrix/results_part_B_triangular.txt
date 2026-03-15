@@ -1,0 +1,20 @@
+ANALYSIS 39 — PART B: TRIANGULAR SUBLATTICE OPERATOR
+Date: 2026-03-15 22:13:42
+============================================================
+
+Four locking conditions:
+  1. Incommensurate prime-log frequencies
+  2. Same-sublattice-class bonds only
+  3. No Peierls flux
+  4. Single spinor, no Hopf pairing
+
+L=12, N=48: max|lam|=4.022368, cls=GOE, KS(GUE)=0.3485 p=0.0504
+L=18, N=108: max|lam|=4.135403, cls=Poisson, KS(GUE)=0.3642 p=0.0003
+L=24, N=192: max|lam|=4.181028, cls=Poisson, KS(GUE)=0.3525 p=0.0000
+L=30, N=300: max|lam|=4.204373, cls=Poisson, KS(GUE)=0.3343 p=0.0000
+L=36, N=432: max|lam|=4.218058, cls=Poisson, KS(GUE)=0.3041 p=0.0000
+L=42, N=588: max|lam|=4.226826, cls=Poisson, KS(GUE)=0.3107 p=0.0000
+L=48, N=768: max|lam|=4.232807, cls=Poisson, KS(GUE)=0.3314 p=0.0000
+L=60, N=1200: max|lam|=4.240253, cls=Poisson, KS(GUE)=0.3282 p=0.0000
+
+Spectral scaling: beta = 0.0310
