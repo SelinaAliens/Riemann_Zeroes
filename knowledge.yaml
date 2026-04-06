@@ -1,0 +1,198 @@
+kcp_version: '0.14'
+project: merkabit-paper7-riemann-zeros
+description: >
+  Paper 7 of the Merkabit series: "Riemann Zeros as Collapse Events of the Binary Architecture: 31 Configurations, Unbounded
+  Scaling, and the Universal Collapse Threshold". Argues that non-trivial zeros of the Riemann zeta function appear at collapse
+  events of the binary B31 architecture. Analysis 39 applies a triangular transfer matrix to Riemann zero spacing. Analysis
+  40 filters spacings and compares against GUE (Gaussian Unitary Ensemble) statistics, testing the random-matrix hypothesis.
+version: '1.0'
+created: '2026-04-06'
+maintainer: Selina Stenberg
+units:
+- id: readme
+  path: README.md
+  intent: Project overview and orientation for Paper 7. Read first.
+  scope: global
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Riemann zeros
+  - Riemann hypothesis
+  - GUE
+  - collapse events
+  - B31
+  hints:
+    load_strategy: eager
+    token_estimate: 400
+    priority: critical
+- id: triangle_transfer
+  path: analysis_39_transfer_matrix/triangle_transfer.py
+  intent: >
+    Triangular transfer matrix construction for Riemann zero spacing analysis. Core computation for Analysis 39.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - transfer matrix
+  - triangular transfer
+  - Riemann zeros
+  - zeta zeros
+  - Analysis 39
+  hints:
+    load_strategy: lazy
+    token_estimate: 800
+    priority: critical
+- id: results_part_a
+  path: analysis_39_transfer_matrix/results_part_A_zeta_zeros.txt
+  intent: >
+    Part A results from Analysis 39: zeta zeros processed through the triangular transfer matrix.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - transfer matrix
+  - zeta zeros
+  - Analysis 39
+  - part A results
+  hints:
+    load_strategy: lazy
+    token_estimate: 500
+    priority: critical
+- id: results_part_b
+  path: analysis_39_transfer_matrix/results_part_B_triangular.txt
+  intent: 'Part B results from Analysis 39: triangular structure results.'
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - triangular
+  - transfer matrix
+  - Analysis 39
+  - part B results
+  hints:
+    load_strategy: lazy
+    token_estimate: 500
+    priority: critical
+- id: filtered_spacings
+  path: analysis_40_filtered_spacings/analysis_40_filtered_spacings.py
+  intent: >
+    Filtered spacing statistics analysis comparing Riemann zero nearest- neighbor spacings to GUE (Gaussian Unitary Ensemble)
+    predictions. Central to the random-matrix theory comparison in Analysis 40.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - GUE statistics
+  - GUE
+  - spacing distribution
+  - filtered spacings
+  - Analysis 40
+  - Gaussian Unitary Ensemble
+  hints:
+    load_strategy: lazy
+    token_estimate: 800
+    priority: critical
+- id: results_filtered
+  path: analysis_40_filtered_spacings/results_analysis_40_filtered.txt
+  intent: 'Results from Analysis 40: filtered spacing statistics and GUE comparison output.'
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - GUE statistics
+  - filtered spacings
+  - Analysis 40
+  - spacing results
+  hints:
+    load_strategy: lazy
+    token_estimate: 500
+    priority: critical
+- id: data_dir
+  path: data/
+  intent: >
+    Data directory containing input data files for Riemann zero analyses. Contents vary; load only when specific data files
+    are referenced.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - data files
+  - raw data
+  - input data
+  hints:
+    load_strategy: lazy
+    token_estimate: 200
+    priority: reference
+- id: figures_dir
+  path: figures/
+  intent: >
+    Generated figures directory for Paper 7. Load only when figures are explicitly requested.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - figures
+  - plots
+  - generated figures
+  hints:
+    load_strategy: lazy
+    token_estimate: 200
+    priority: reference
+relationships:
+- from: triangle_transfer
+  to: results_part_a
+  type: produces
+  description: 'triangle_transfer.py generates the zeta zeros results in part A output.
+
+    '
+- from: triangle_transfer
+  to: results_part_b
+  type: produces
+  description: 'triangle_transfer.py generates the triangular structure results in part B output.
+
+    '
+- from: filtered_spacings
+  to: results_filtered
+  type: produces
+  description: 'analysis_40_filtered_spacings.py produces the filtered spacing and GUE comparison results.
+
+    '
+- from: data_dir
+  to: triangle_transfer
+  type: feeds
+  description: 'Raw data files feed into the transfer matrix analysis.
+
+    '
+- from: data_dir
+  to: filtered_spacings
+  type: feeds
+  description: 'Raw data files feed into the filtered spacing analysis.
+
+    '
+- from: triangle_transfer
+  to: filtered_spacings
+  type: related
+  description: 'Analysis 39 (transfer matrix) and Analysis 40 (filtered spacings) are complementary approaches to characterizing
+    Riemann zero statistics.
+
+    '
+- from: filtered_spacings
+  to: figures_dir
+  type: produces
+  description: 'Spacing distribution and GUE comparison plots are written to the figures directory.
+
+    '
+- from: triangle_transfer
+  to: figures_dir
+  type: produces
+  description: 'Transfer matrix visualizations are written to the figures directory.
+
+    '
